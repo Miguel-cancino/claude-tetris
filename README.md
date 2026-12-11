@@ -86,6 +86,8 @@ Después abre `http://localhost:8000` en el navegador.
 | `Espacio` | Hard drop (caída instantánea)     |
 | `P`       | Pausar / reanudar                 |
 
+El interruptor de la esquina superior derecha alterna entre modo oscuro (por defecto) y modo claro. No afecta a la partida en curso.
+
 ---
 
 ## Cómo funciona
