@@ -70,7 +70,7 @@ jobs:
                - Usa solo labels que existan (`gh label list`).
 
             3. Escribe el diagnóstico en español en el archivo `triage.md` (raíz del workspace).
-               NO lo publiques tú; otro paso lo comenta. Secciones (## ):
+               NO lo publiques tú; otro paso lo comenta. Secciones (### ; no uses ## ni #):
                Resumen · Clasificación (labels + justificación) · Comportamiento actual vs esperado ·
                Código afectado (archivo:línea, funciones/constantes concretas) · Causa probable ·
                Propuesta de solución (pasos concretos) · Criterios de aceptación · Riesgos / dudas abiertas.
@@ -89,6 +89,7 @@ jobs:
             echo "## 🤖 Diagnóstico automático (Claude)"
             echo
             cat triage.md
+            echo
             echo
             echo "---"
             echo "_Actualizado: $(date -u +'%Y-%m-%d %H:%M UTC') · evento: ${ACTION}_"
