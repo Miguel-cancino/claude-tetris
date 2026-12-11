@@ -54,13 +54,22 @@ body {
   user-select: none;
 }
 
+.game-header {
+  width: 100%;
+  max-width: 482px; /* tablero 300 + gap 20 + panel 160 + bordes */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
 .game-title {
   font-size: 30px;
   font-weight: 800;
   letter-spacing: 8px;
   color: var(--accent);
-  margin-bottom: 14px;
-  text-align: center;
 }
 
 .wrapper {
@@ -201,19 +210,26 @@ kbd {
 
 /* ---- Toggle de tema ---- */
 .theme-toggle {
-  position: fixed;
-  top: 16px;
-  right: 16px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 13px;
   cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.1s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle:active {
+  transform: scale(0.97);
 }
 
 .theme-toggle:focus-visible {
@@ -249,4 +265,14 @@ kbd {
 .theme-toggle[aria-checked="true"] .track::after {
   transform: translateX(16px);
   background: var(--on-accent);
+}
+
+/* ---- Transición suave entre temas ---- */
+body, #board, #next-canvas, kbd, .panel .label, .value, .game-title,
+.controls li, .overlay-box p, #restart-btn {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
