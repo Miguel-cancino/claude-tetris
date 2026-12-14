@@ -88,11 +88,24 @@ Después abre `http://localhost:8000` en el navegador.
 
 El interruptor de la esquina superior derecha alterna entre modo oscuro (por defecto) y modo claro. No afecta a la partida en curso.
 
+### Skins
+
+El selector **Skin**, en la cabecera junto al interruptor de tema, cambia la apariencia de las piezas y la rejilla al instante, incluso en pausa:
+
+| Skin      | Apariencia                                     |
+| --------- | ---------------------------------------------- |
+| Retro     | Bloques cuadrados de color plano (por defecto) |
+| Neon      | Fondo negro y bloques con resplandor           |
+| Pastel    | Colores suaves y esquinas redondeadas          |
+| Pixel art | Textura de píxeles sobre cada bloque           |
+
+La preferencia se guarda en `localStorage` (clave `tetris.skin`).
+
 ---
 
 ## Cómo funciona
 
-El juego se compone de tres archivos que cooperan:
+El juego se compone de estos archivos que cooperan:
 
 ### 1. `index.html`
 
@@ -119,6 +132,10 @@ Contiene toda la lógica del juego. A grandes rasgos:
 - **Puntuación**: usa la tabla clásica `[0, 100, 300, 500, 800]` multiplicada por el nivel actual; el hard drop suma 2 puntos por celda recorrida y el soft drop 1 punto por fila.
 - **Nivel y velocidad**: el nivel sube cada 10 líneas; la velocidad de caída se calcula como `max(100, 1000 − (level − 1) × 90)` milisegundos.
 - **Ghost piece** (`ghostY`): proyecta la posición final de la pieza actual hacia abajo y la dibuja con `globalAlpha = 0.2`.
+
+### 4. `skins.js`
+
+Define `SKINS`: cada skin aporta sus colores, el color de la rejilla y su función `drawBlock`. `game.js` delega el pintado en la skin activa.
 
 ### Flujo del juego
 
@@ -161,6 +178,7 @@ Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara
 ├── index.html      # Estructura del DOM y canvas
 ├── style.css       # Estilos del juego (dark theme)
 ├── game.js         # Toda la lógica del Tetris (~300 líneas)
+├── skins.js        # Skins visuales y su selector
 └── README.md
 ```
 
