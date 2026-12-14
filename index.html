@@ -54,11 +54,30 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="records-gameover" class="records-panel" hidden>
+          <p id="records-message" class="records-message"></p>
+          <form id="records-form" class="records-form">
+            <input id="records-name" type="text" maxlength="12" autocomplete="off" aria-label="Nombre del jugador" />
+            <button type="submit">Guardar</button>
+          </form>
+          <div class="records-board"></div>
+          <button type="button" class="records-reset">Resetear récords</button>
+        </div>
         <button id="restart-btn">Reiniciar</button>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div id="records-start" class="records-panel">
+        <p class="records-title">RÉCORDS</p>
+        <div class="records-board"></div>
+        <button id="play-btn" type="button">Jugar</button>
+        <button type="button" class="records-reset">Resetear récords</button>
       </div>
     </div>
   </div>
 
   <script src="game.js"></script>
+  <script src="records.js"></script>
 </body>
 </html>
