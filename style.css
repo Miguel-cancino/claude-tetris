@@ -276,3 +276,130 @@ body, #board, #next-canvas, kbd, .panel .label, .value, .game-title,
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ---- Récords y pantalla de inicio ---- */
+.records-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.records-panel[hidden],
+.records-panel [hidden] {
+  display: none;
+}
+
+.records-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+
+.records-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.records-table {
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.records-table th,
+.records-table td {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.records-table th {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--label);
+}
+
+.records-table th:nth-child(2),
+.records-table td:nth-child(2) {
+  text-align: left;
+  white-space: pre;
+}
+
+.records-table tr.highlight {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.records-empty,
+.records-stats {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.records-message {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.records-form {
+  display: flex;
+  gap: 8px;
+}
+
+.records-form input {
+  width: 160px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.records-form button,
+#play-btn,
+.records-reset {
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 7px 16px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.records-form button,
+#play-btn {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+#play-btn {
+  padding: 10px 40px;
+  font-size: 15px;
+}
+
+.records-form button:hover,
+#play-btn:hover {
+  background: var(--accent-hover);
+}
+
+.records-reset {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.records-reset:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}

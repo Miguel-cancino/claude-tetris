@@ -125,6 +125,7 @@ function clearLines() {
     dropInterval = Math.max(100, 1000 - (level - 1) * 90);
     updateHUD();
   }
+  return cleared;
 }
 
 function ghostY() {
@@ -152,7 +153,7 @@ function softDrop() {
 
 function lockPiece() {
   merge();
-  clearLines();
+  Records.onLock(clearLines(), lines);
   spawn();
 }
 
@@ -239,6 +240,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  Records.onGameOver({ score, lines, level });
 }
 
 function togglePause() {
@@ -283,6 +285,7 @@ function init() {
   dropInterval = 1000;
   dropAccum = 0;
   lastTime = performance.now();
+  Records.onGameStart();
   next = randomPiece();
   spawn();
   updateHUD();
@@ -292,6 +295,8 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  // Sin partida iniciada o escribiendo en un campo: no hay controles
+  if (!current || e.target instanceof HTMLInputElement) return;
   if (e.code === 'KeyP') { togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
@@ -336,5 +341,4 @@ themeToggle.addEventListener('click', () => {
 });
 
 setTheme('dark');
-
-init();
+// La partida arranca desde la pantalla de inicio (records.js)
